@@ -38,6 +38,15 @@
 
 文章里的对应关系是：`AGENTS.md` 的规则可写入 bot 的说明；记忆文件可继续作为所有 bot 共享的本地/共享文件来读；定时任务对应 routine。事实要给到每个需要它的 bot，或放在它们都能读到的共享位置。
 
+### 在 Pi 里
+
+Pi 启动时会自动读取当前目录、上级目录，以及 `~/.pi/agent/` 里的 `AGENTS.md`。把整个 my-brain 放进 Pi 就可以用，不用另写一套规则。
+
+1. 克隆 [my-brain](https://github.com/yangmeishux/my-brain)，在这个目录里启动 Pi。Pi 会先读到本目录的 `AGENTS.md`，再按里面的表，只读这次任务需要的文件。`voice.md`、`facts.md`、`projects/` 不会在启动时被全部读进去。
+2. 本目录的 `skills/` 不在 Pi 默认查找技能的位置里。Pi 默认找 `~/.pi/agent/skills/`、`.pi/skills/` 和 `.agents/skills/`。即使这些技能没有被自动列出来，`AGENTS.md` 已经要求遇到重复工作时检查 `skills/`，Pi 仍可以按普通文件读取。若希望 Pi 自动识别，在 Pi 的设置里把 `skills` 路径指向本目录的 `skills/`，或在本目录建一个 `.pi/skills` 链接指向 `skills/`。
+3. 若想在别的项目里也让 Pi 用上 brain，在 `~/.pi/agent/AGENTS.md` 里加一句，指向 my-brain 的 `AGENTS.md`。不要把 brain 整个放进 `~/.pi/agent`，那里还有 Pi 自己的设置和密钥。
+4. Pi 改了 brain 之后，提交并推送到 GitHub。以 GitHub 上的 my-brain 为主本。
+
 ### 写任务时用这份 brief 模板
 
 见 `briefs/_template.md` 和 `skills/write-brief/SKILL.md`：
