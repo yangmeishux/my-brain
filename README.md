@@ -30,7 +30,7 @@
 ### 在本地 Agent 里（Claude Code、Codex、Hermes 等）
 
 1. 把整个 `brain/` 放到你常开的工作目录，或在仓库根目录做一个指向它的链接。
-2. 确认工具会读取 `AGENTS.md`（Claude Code 会读 `CLAUDE.md`，这里已放了一份同样内容的副本）。
+2. 确认工具会读取 `AGENTS.md`（Claude Code 会读 `CLAUDE.md`，它只写了一句「先读 AGENTS.md」，指向同一份规则）。
 3. 建议在这个目录执行 `git init`，以后每次改记忆或技能都提交，方便回溯。
 4. 每次新开一个任务，尽量新开一轮会话，避免上下文腐烂。结束前让 Agent 按 `AGENTS.md` 更新 brain。
 
